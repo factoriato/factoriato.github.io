@@ -3,18 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Factoriato — Focused apps for desktop and mobile</title>
-  <meta name="description" content="Factoriato is a small studio that builds focused apps for desktop and mobile: Heft, a disk usage analyzer; Landfall, task management for teams that plan in milestones; and Blipwave, a chiptune music maker. All three are coming soon to the Mac App Store.">
+  <title>Factoriato — An independent studio building focused apps for desktop and mobile</title>
+  <meta name="description" content="Factoriato is a small, independent studio that builds focused apps for desktop and mobile: Heft, a disk usage analyzer; Landfall, task management for teams that plan in milestones; and Blipwave, a chiptune music maker. All three are coming soon to the Mac App Store.">
   <link rel="canonical" href="https://factoriato.github.io/">
-
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f1">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Factoriato">
   <meta property="og:title" content="Factoriato — Focused apps for desktop and mobile">
-  <meta property="og:description" content="A small studio that builds apps that each do one job well. Heft, Landfall and Blipwave are coming soon to the Mac App Store.">
+  <meta property="og:description" content="A small, independent studio that builds apps that each do one job well. Heft, Landfall and Blipwave are coming soon to the Mac App Store.">
   <meta property="og:url" content="https://factoriato.github.io/">
   <meta property="og:image" content="https://factoriato.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,12 +19,13 @@
   <meta property="og:image:alt" content="The Factoriato logo, a friendly robot and the word factoriato, in white on green, above the line Focused apps for desktop and mobile">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Factoriato — Focused apps for desktop and mobile">
-  <meta name="twitter:description" content="A small studio that builds apps that each do one job well.">
+  <meta name="twitter:description" content="A small, independent studio that builds apps that each do one job well.">
   <meta name="twitter:image" content="https://factoriato.github.io/assets/og-image.png">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -37,271 +35,198 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav" id="top">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="Factoriato home">
-        <img src="assets/brand/factoriato-logo.svg" alt="Factoriato" width="148" height="25">
+    <div class="wrap nav-inner">
+      <a class="nav-logo" href="#top" aria-label="Factoriato home">
+        <img src="assets/brand/factoriato-logo.svg" alt="Factoriato" width="160" height="27">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
-        <ul>
-          <li><a href="#apps">Apps</a></li>
-          <li><a href="#approach">How we build</a></li>
-          <li><a href="#platforms">Platforms</a></li>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li class="hide-sm"><a href="#apps">Apps</a></li>
+          <li class="hide-sm"><a href="#principles">Principles</a></li>
+          <li class="hide-sm"><a href="#roadmap">Roadmap</a></li>
+          <li><a class="nav-cta" href="https://github.com/factoriato">GitHub</a></li>
         </ul>
-        <a class="btn btn-primary btn-sm" href="https://github.com/factoriato">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: the robot and the apps it makes -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-copy">
-        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Independent app studio<span class="hide-sm"> · Desktop and mobile</span></p>
-        <h1 class="reveal" id="hero-title">Apps that do one job&nbsp;well.</h1>
-        <p class="lede reveal">Factoriato is a small studio that builds focused apps for desktop and mobile. Each one solves a single problem, starts fast, and explains itself in plain language.</p>
-        <div class="cta-row reveal">
-          <a class="btn btn-primary btn-lg" href="#apps">See our apps
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/factoriato">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.52c.48.09.65-.2.65-.46v-1.6c-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.45.98 1.45.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.89.98-2.55-.1-.24-.42-1.2.09-2.51 0 0 .8-.26 2.61.97a9.1 9.1 0 0 1 4.75 0c1.81-1.23 2.61-.97 2.61-.97.51 1.31.19 2.27.09 2.51.61.66.98 1.51.98 2.55 0 3.65-2.22 4.45-4.34 4.68.34.3.65.88.65 1.77v2.63c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5Z" fill="currentColor"/></svg>
-            Follow on GitHub
-          </a>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="label"><span class="pulse" aria-hidden="true"></span>Independent app studio</p>
+          <h1 id="hero-title">We build <em>focused</em> apps.</h1>
+          <p class="hero-lede">Factoriato is a small studio making apps for desktop and mobile. Each one solves a single problem, starts fast and explains itself in plain language.</p>
+          <div class="hero-actions">
+            <a class="button button-solid" href="#apps">Meet the apps <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="https://github.com/factoriato">Follow on GitHub</a>
+          </div>
         </div>
-        <p class="fineprint reveal">Three apps in development · Coming soon to the Mac App Store · <span class="muted">Windows, Linux and mobile later</span></p>
-      </div>
 
-      <div class="container hero-shot reveal" aria-hidden="true">
-        <div class="hero-glow"></div>
-        <div class="hero-stack">
-          <figure class="window window-back">
-            <span class="lights"><i></i><i></i><i></i></span>
-            <picture>
-              <source srcset="assets/apps/landfall/board-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
-              <source srcset="assets/apps/landfall/board.webp" type="image/webp">
-              <img src="assets/apps/landfall/board.png" width="1600" height="1009" alt="" fetchpriority="high">
-            </picture>
-          </figure>
-          <figure class="window window-front">
-            <span class="lights"><i></i><i></i><i></i></span>
-            <picture>
-              <source srcset="assets/apps/heft/explore-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
-              <source srcset="assets/apps/heft/explore.webp" type="image/webp">
-              <img src="assets/apps/heft/explore.png" width="2000" height="1261" alt="" fetchpriority="high">
-            </picture>
-          </figure>
+        <div class="hero-art" aria-hidden="true">
+          <div class="belt"><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="robot" viewBox="0 0 100 100">
+            <rect class="robot-tile" width="100" height="100" rx="24"/>
+            <g transform="translate(15 14) scale(0.7)">
+              <circle class="antenna" cx="50" cy="9" r="7"/>
+              <rect class="ink" x="46.5" y="12" width="7" height="12"/>
+              <rect class="ink" x="8" y="22" width="84" height="58" rx="17"/>
+              <rect class="ink" x="2" y="40" width="10" height="22" rx="4"/>
+              <rect class="ink" x="88" y="40" width="10" height="22" rx="4"/>
+              <path class="ink" d="M40,79H60L63,90H37Z"/>
+              <rect class="ink" x="24" y="87" width="52" height="9" rx="4.5"/>
+              <g class="eyes">
+                <circle class="hole" cx="33" cy="47" r="11"/>
+                <circle class="hole" cx="67" cy="47" r="11"/>
+                <circle class="ink pupil" cx="36.5" cy="44" r="4"/>
+                <circle class="ink pupil" cx="70.5" cy="44" r="4"/>
+              </g>
+              <path class="smile" d="M36,64Q50,74 64,64"/>
+            </g>
+          </svg>
+          <img class="chip chip-1" src="assets/apps/heft/icon.webp" alt="" width="84" height="84">
+          <img class="chip chip-2" src="assets/apps/landfall/icon.webp" alt="" width="84" height="84">
+          <img class="chip chip-3" src="assets/apps/blipwave/icon.webp" alt="" width="84" height="84">
         </div>
       </div>
     </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Heft</span><span>Landfall</span><span>Blipwave</span><span>macOS</span><span>Windows</span><span>Linux</span><span>iOS</span><span>Android</span>
+        <span>Heft</span><span>Landfall</span><span>Blipwave</span><span>macOS</span><span>Windows</span><span>Linux</span><span>iOS</span><span>Android</span>
+      </div>
+    </div>
 
     <!-- Apps -->
-    <section class="section section-tint" id="apps" aria-labelledby="apps-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Our apps</p>
-          <h2 id="apps-title">Made at Factoriato.</h2>
-          <p>All three apps are in development and being prepared for the Mac App Store. Each has a free version that is useful on its own, and an optional Pro upgrade.</p>
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label">01 / The line-up</p>
+          <h2 id="apps-title">Three apps on the line.</h2>
+          <p>All three are in development and being prepared for the Mac App Store. Each has a free version that is useful on its own, with an optional Pro upgrade.</p>
         </header>
 
-        <article class="feature app" aria-labelledby="heft-title">
-          <div class="feature-copy reveal">
-            <div class="app-head">
-              <img src="assets/apps/heft/icon.webp" alt="" width="64" height="64" loading="lazy">
-              <div>
-                <h3 id="heft-title">Heft</h3>
-                <p class="app-kind">Disk usage analyzer</p>
-              </div>
+        <ul class="apps">
+          <li class="app reveal">
+            <div class="app-top">
+              <span class="app-no">No. 01</span>
+              <img src="assets/apps/heft/icon.webp" alt="" width="88" height="88" loading="lazy">
             </div>
-            <p class="app-tagline">See where your disk space went.</p>
-            <p>Heft shows what is filling your Mac in ranked bars and Finder-style columns you can read in seconds, then tells you in plain language what is safe to remove.</p>
-            <ul class="checks">
-              <li><strong>Ranked columns,</strong> not treemaps: every folder from biggest to smallest.</li>
-              <li><strong>Plain-language insights</strong> that label each item Safe to remove, Worth a look or Keep.</li>
-              <li><strong>Fully local:</strong> a fast Rust scanner, and nothing is uploaded.</li>
-            </ul>
-            <p class="app-meta"><span class="tag tag-accent">Coming soon</span> macOS first · Windows later</p>
-            <div class="app-actions">
-              <a class="btn btn-primary" href="https://factoriato.github.io/heft-page/">Visit the Heft website
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
+            <h3>Heft</h3>
+            <p class="app-kind">Disk usage analyzer</p>
+            <p class="app-line">See where your disk space went: ranked bars instead of treemaps, and plain-language advice on what is safe to remove.</p>
+            <p class="app-status"><span>In development</span><span>macOS · Windows later</span></p>
+            <a class="app-link" href="https://factoriato.github.io/heft-page/">Visit website <span aria-hidden="true">→</span><span class="sr-only"> (Heft website)</span></a>
+          </li>
+          <li class="app reveal">
+            <div class="app-top">
+              <span class="app-no">No. 02</span>
+              <img src="assets/apps/landfall/icon.webp" alt="" width="88" height="88" loading="lazy">
             </div>
-          </div>
-          <figure class="window window-shot feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Heft · Explore</span></div>
-            <picture>
-              <source srcset="assets/apps/heft/explore-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
-              <source srcset="assets/apps/heft/explore.webp" type="image/webp">
-              <img src="assets/apps/heft/explore.png" width="2000" height="1261" loading="lazy"
-                   alt="Heft's Explore view: a strip showing how the disk is used, Finder-style columns of folders ranked by size with proportional bars, and a detail panel explaining that Xcode DerivedData is safe to remove.">
-            </picture>
-          </figure>
-        </article>
-
-        <article class="feature app is-flipped" aria-labelledby="landfall-title">
-          <div class="feature-copy reveal">
-            <div class="app-head">
-              <img src="assets/apps/landfall/icon.webp" alt="" width="64" height="64" loading="lazy">
-              <div>
-                <h3 id="landfall-title">Landfall</h3>
-                <p class="app-kind">Task management for teams</p>
-              </div>
+            <h3>Landfall</h3>
+            <p class="app-kind">Task management for teams</p>
+            <p class="app-line">Every project, one goal in sight: milestones with a progress track, and a clean close that moves leftovers to the backlog.</p>
+            <p class="app-status"><span>In development</span><span>macOS · Windows and Linux later</span></p>
+            <a class="app-link" href="https://factoriato.github.io/landfall-site/">Visit website <span aria-hidden="true">→</span><span class="sr-only"> (Landfall website)</span></a>
+          </li>
+          <li class="app reveal">
+            <div class="app-top">
+              <span class="app-no">No. 03</span>
+              <img src="assets/apps/blipwave/icon.webp" alt="" width="88" height="88" loading="lazy">
             </div>
-            <p class="app-tagline">Every project, one goal in sight.</p>
-            <p>Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn&rsquo;t finished moves to the backlog.</p>
-            <ul class="checks">
-              <li><strong>A progress track,</strong> not card columns: every task is a bar that grows toward Done.</li>
-              <li><strong>A clean close</strong> that keeps done work in History and moves leftovers to the backlog.</li>
-              <li><strong>Together, live:</strong> real-time updates, comments and @mentions.</li>
-            </ul>
-            <p class="app-meta"><span class="tag tag-accent">Coming soon</span> macOS first · Windows and Linux later</p>
-            <div class="app-actions">
-              <a class="btn btn-primary" href="https://factoriato.github.io/landfall-site/">Visit the Landfall website
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-          <figure class="window window-shot feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Landfall · Board</span></div>
-            <picture>
-              <source srcset="assets/apps/landfall/board-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
-              <source srcset="assets/apps/landfall/board.webp" type="image/webp">
-              <img src="assets/apps/landfall/board.png" width="1600" height="1009" loading="lazy"
-                   alt="Landfall's board for the milestone Beta launch: the goal on top with 9 days left and 14 of 23 tasks done, and one row per task with a bar that grows from To do toward Done.">
-            </picture>
-          </figure>
-        </article>
-
-        <article class="feature app" aria-labelledby="blipwave-title">
-          <div class="feature-copy reveal">
-            <div class="app-head">
-              <img src="assets/apps/blipwave/icon.webp" alt="" width="64" height="64" loading="lazy">
-              <div>
-                <h3 id="blipwave-title">Blipwave</h3>
-                <p class="app-kind">Chiptune-style music maker</p>
-              </div>
-            </div>
-            <p class="app-tagline">Make chiptune music that sounds composed.</p>
-            <p>Blipwave plays like a little hardware synth and grows into a full studio. Turn knobs, tap steps, and let Smart Transitions write the bridge between every section of your song.</p>
-            <ul class="checks">
-              <li><strong>Smart Transitions</strong> write the musical bridge when one scene changes into the next.</li>
-              <li><strong>Basic mode, the device:</strong> six big knobs, a retro screen and a 16-step sequencer.</li>
-              <li><strong>Advanced mode, the studio:</strong> the same song with a timeline, piano roll, mixer and tracker.</li>
-            </ul>
-            <p class="app-meta"><span class="tag tag-accent">Coming soon</span> macOS first · Windows later</p>
-            <div class="app-actions">
-              <a class="btn btn-primary" href="https://factoriato.github.io/blipwave-site/">Visit the Blipwave website
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-          <figure class="window window-shot feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Blipwave · Basic</span></div>
-            <picture>
-              <source srcset="assets/apps/blipwave/basic-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
-              <source srcset="assets/apps/blipwave/basic.webp" type="image/webp">
-              <img src="assets/apps/blipwave/basic.png" width="1600" height="1000" loading="lazy"
-                   alt="Blipwave in Basic mode: a retro screen showing a pulse wave, six big knobs named Tone, Punch, Wobble, Glide, Echo and Crunch, track buttons, the scenes Intro, A Theme, B Bridge and Ending with a Build-up Smart Transition queued, and 16 lit step pads.">
-            </picture>
-          </figure>
-        </article>
+            <h3>Blipwave</h3>
+            <p class="app-kind">Chiptune-style music maker</p>
+            <p class="app-line">Make chiptune music that sounds composed: a little hardware synth that grows into a studio, with Smart Transitions between sections.</p>
+            <p class="app-status"><span>In development</span><span>macOS · Windows later</span></p>
+            <a class="app-link" href="https://factoriato.github.io/blipwave-site/">Visit website <span aria-hidden="true">→</span><span class="sr-only"> (Blipwave website)</span></a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- How we build -->
-    <section class="section" id="approach" aria-labelledby="approach-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">How we build</p>
-          <h2 id="approach-title">Small, fast and plain.</h2>
-          <p>The same principles go into every Factoriato app.</p>
+    <!-- Principles -->
+    <section class="section section-deep" id="principles" aria-labelledby="principles-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label">02 / Principles</p>
+          <h2 id="principles-title">How every app is made.</h2>
         </header>
-        <ul class="facts">
-          <li class="fact reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
-            <p class="fact-big">One job, done well</p>
+        <ol class="principles">
+          <li class="reveal">
+            <span class="principle-no">01</span>
+            <h3>One job, done well</h3>
             <p>Each app solves a single problem, with one clear screen for it instead of a wall of options.</p>
           </li>
-          <li class="fact reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <p class="fact-big">Native speed</p>
+          <li class="reveal">
+            <span class="principle-no">02</span>
+            <h3>Native speed</h3>
             <p>Built with Tauri&nbsp;2 and Rust: small downloads, quick to start and light on memory.</p>
           </li>
-          <li class="fact reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4 3v-3H5A1.5 1.5 0 0 1 3.5 16V8A1.5 1.5 0 0 1 5 6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 14h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <p class="fact-big">Plain language</p>
+          <li class="reveal">
+            <span class="principle-no">03</span>
+            <h3>Plain language</h3>
             <p>Apps explain what they found and what to do about it in sentences, not jargon.</p>
           </li>
-          <li class="fact reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.8 7-9v-5l-7-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <p class="fact-big">Free to start</p>
+          <li class="reveal">
+            <span class="principle-no">04</span>
+            <h3>Free to start</h3>
             <p>Every app has a free version worth using on its own. Pro is an optional upgrade.</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
-    <!-- Platforms -->
-    <section class="section section-tint" id="platforms" aria-labelledby="platforms-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Platforms</p>
-          <h2 id="platforms-title">Desktop and mobile.</h2>
-          <p>Our apps start on the Mac and grow from there. One codebase per app keeps every version equally polished.</p>
+    <!-- Roadmap -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label">03 / Roadmap</p>
+          <h2 id="roadmap-title">Desktop first, then mobile.</h2>
+          <p>Every app starts on the Mac and moves down the line from there.</p>
         </header>
-        <ul class="platforms">
-          <li class="platform reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <p class="fact-big">macOS</p>
-            <p class="platform-status"><span class="tag tag-accent">First</span></p>
+        <ol class="pipeline">
+          <li class="stage is-now reveal">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <p class="stage-when">Now</p>
+            <h3>macOS</h3>
             <p>Heft, Landfall and Blipwave are being prepared for the Mac App Store.</p>
           </li>
-          <li class="platform reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 13h18M8.5 20h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <p class="fact-big">Windows and Linux</p>
-            <p class="platform-status"><span class="tag tag-muted">Later</span></p>
-            <p>Every app is built to run there too. Heft and Blipwave come to Windows, and Landfall to Windows and Linux.</p>
+          <li class="stage reveal">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <p class="stage-when">Next</p>
+            <h3>Windows and Linux</h3>
+            <p>Heft and Blipwave come to Windows, and Landfall to Windows and Linux.</p>
           </li>
-          <li class="platform reveal">
-            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <p class="fact-big">iOS and Android</p>
-            <p class="platform-status"><span class="tag tag-muted">Later</span></p>
+          <li class="stage reveal">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <p class="stage-when">Later</p>
+            <h3>iOS and Android</h3>
             <p>Mobile apps are part of the studio&rsquo;s work. They will be announced here.</p>
           </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="section final-cta" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-card reveal">
-          <img src="assets/brand/factoriato-app-icon.svg" alt="" width="96" height="96" loading="lazy">
-          <h2 id="cta-title">Follow along.</h2>
-          <p>New apps and releases are announced on this page and on GitHub.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="https://github.com/factoriato">Factoriato on GitHub</a>
-          </div>
-        </div>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="strip" aria-hidden="true"><i style="--c:#12a06e;--f:8"></i><i style="--c:#0b3b2c;--f:3"></i><i style="--c:#3dd69b;--f:2"></i></div>
-    <div class="container footer-inner">
-      <a class="brand" href="#top" aria-label="Factoriato, back to top">
-        <img src="assets/brand/factoriato-logo.svg" alt="Factoriato" width="118" height="20">
-      </a>
-      <p class="muted">© 2026 Factoriato</p>
-      <ul class="footer-links">
-        <li><a href="https://factoriato.github.io/heft-page/">Heft</a></li>
-        <li><a href="https://factoriato.github.io/landfall-site/">Landfall</a></li>
-        <li><a href="https://factoriato.github.io/blipwave-site/">Blipwave</a></li>
-        <li><a href="https://github.com/factoriato">GitHub</a></li>
-      </ul>
+    <div class="wrap footer-inner">
+      <div class="footer-cta">
+        <img src="assets/brand/factoriato-logo-white.svg" alt="Factoriato" width="300" height="51" loading="lazy">
+        <p>New apps and releases are announced here and on GitHub.</p>
+        <a class="button button-light" href="https://github.com/factoriato">Factoriato on GitHub <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Factoriato</p>
+        <ul>
+          <li><a href="https://factoriato.github.io/heft-page/">Heft</a></li>
+          <li><a href="https://factoriato.github.io/landfall-site/">Landfall</a></li>
+          <li><a href="https://factoriato.github.io/blipwave-site/">Blipwave</a></li>
+          <li><a href="https://github.com/factoriato">GitHub</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 </body>

@@ -21,10 +21,11 @@ Factoriato is a small studio that builds apps that each do one job well.</p>
 
 ## About this repository
 
-This repository hosts the Factoriato website ([factoriato.github.io](https://factoriato.github.io/)), deployed with GitHub Pages. It's a static page in the same style as the Heft, Landfall and Blipwave sites. Only the page itself is published (`index.html`, `styles.css`, `main.js` and `assets/`, collected by `tools/build_site.sh`).
+This repository hosts the Factoriato website ([factoriato.github.io](https://factoriato.github.io/)), deployed with GitHub Pages. It's a static page with its own studio design (Orbitron type, flat greens, hard edges), deliberately different from the app-focused Heft, Landfall and Blipwave sites. Only the page itself is published (`index.html`, `styles.css`, `main.js` and `assets/`, collected by `tools/build_site.sh`).
 
 - `assets/brand/`: the logo and icons, generated from [factoriato/factoriato-assets](https://github.com/factoriato/factoriato-assets).
-- `assets/apps/`: each app's icon and screenshots, copied from its own website.
+- `assets/apps/`: each app's icon, copied from its own website.
+- `assets/fonts/`: Orbitron, subset to Latin characters as WOFF2, with its SIL Open Font License.
 - `tools/og-image.svg` and `tools/favicon-square.svg`: sources of `assets/og-image.png` and `assets/icons/apple-touch-icon.png`.
 
 To preview locally:
