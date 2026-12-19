@@ -1,6 +1,4 @@
-/* Factoriato studio website. Its own look, built on the brand (factoriato/factoriato-assets):
-   Orbitron for display type, flat greens, hard edges and a blueprint grid. Product sites use a
-   different, app-focused design. */
+/* Factoriato website. */
 
 @font-face {
   font-family: "Orbitron";
@@ -452,7 +450,7 @@ a { color: var(--green-text); }
 
 .principles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -480,50 +478,33 @@ a { color: var(--green-text); }
 }
 .principles p { margin-top: 12px; color: rgba(255, 255, 255, 0.76); font-size: 16px; }
 
-/* ---------- Roadmap ---------- */
+/* ---------- Platforms ---------- */
 
-.pipeline {
-  position: relative;
+.platforms {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
+  max-width: 880px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.pipeline::before {
-  content: "";
-  position: absolute;
-  top: 11px;
-  left: 12px; right: 12px;
-  border-top: 3px dashed color-mix(in srgb, var(--deep) 35%, transparent);
+.platform {
+  padding: 32px 28px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  box-shadow: 8px 8px 0 var(--deep);
 }
-.stage { position: relative; }
-.stage-dot {
-  display: block;
-  width: 26px; height: 26px;
-  border: 3px solid var(--deep);
-  background: var(--paper);
-}
-.stage.is-now .stage-dot { background: var(--green); box-shadow: 0 0 0 6px var(--green-pale); }
-.stage-when {
-  margin-top: 26px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green-text);
-}
-.stage h3 {
-  margin-top: 8px;
+.platform-icon { width: 40px; height: 40px; color: var(--green); }
+.platform h3 {
+  margin-top: 22px;
   font-family: var(--display);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 900;
   text-transform: uppercase;
   color: var(--deep);
 }
-.stage p:not(.stage-when) { margin-top: 10px; color: var(--ink-2); font-size: 16px; max-width: 32ch; }
+.platform p { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
 
 /* ---------- Footer ---------- */
 
@@ -576,9 +557,9 @@ a { color: var(--green-text); }
 
 @media (max-width: 1000px) {
   .apps { grid-template-columns: 1fr; max-width: 560px; }
-  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .principles li:nth-child(3) { padding-left: 0; border-left: 0; }
-  .principles li:nth-child(n+3) { border-top: 2px solid rgba(255, 255, 255, 0.18); margin-top: 24px; }
+  .principles { grid-template-columns: 1fr; max-width: 560px; }
+  .principles li, .principles li + li { padding: 28px 0 8px; border-left: 0; }
+  .principles li + li { border-top: 2px solid rgba(255, 255, 255, 0.18); }
 }
 
 @media (max-width: 820px) {
@@ -589,10 +570,7 @@ a { color: var(--green-text); }
   .hero-art { max-width: 360px; }
   .section { padding: 88px 0; }
   .section-head { margin-bottom: 48px; }
-  .pipeline { grid-template-columns: 1fr; gap: 36px; padding-left: 44px; }
-  .pipeline::before { top: 12px; bottom: 12px; left: 11px; right: auto; border-top: 0; border-left: 3px dashed color-mix(in srgb, var(--deep) 35%, transparent); }
-  .stage-dot { position: absolute; left: -44px; top: 0; }
-  .stage-when { margin-top: 0; }
+  .platforms { grid-template-columns: 1fr; max-width: 560px; }
 }
 
 @media (max-width: 560px) {
@@ -605,10 +583,7 @@ a { color: var(--green-text); }
   .chip-2 { right: 0; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { justify-content: center; }
-  .principles { grid-template-columns: 1fr; }
-  .principles li, .principles li + li { padding: 28px 0 8px; border-left: 0; }
-  .principles li + li { border-top: 2px solid rgba(255, 255, 255, 0.18); margin-top: 0; }
-  .app { padding: 24px 22px; }
+  .app, .platform { padding: 24px 22px; }
   .ticker span { font-size: 15px; padding: 12px 20px; }
   .ticker span::after { margin-left: 40px; }
   .footer-cta { padding: 72px 0 56px; }
