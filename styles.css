@@ -237,7 +237,7 @@ a { color: var(--green-text); }
   margin-top: 38px;
 }
 
-/* The robot in front of a conveyor belt, with the three app icons around it. */
+/* The robot on a conveyor belt. */
 .hero-art {
   position: relative;
   aspect-ratio: 1;
@@ -247,7 +247,7 @@ a { color: var(--green-text); }
 }
 .belt {
   position: absolute;
-  left: -6%; right: -6%;
+  left: 0; right: 0;
   bottom: 4%;
   height: 34px;
   display: flex;
@@ -290,18 +290,6 @@ a { color: var(--green-text); }
   95% { transform: scaleY(0.08); }
 }
 @keyframes antenna { 50% { fill: var(--green-light); } }
-
-.chip {
-  position: absolute;
-  width: 21%;
-  height: auto;
-  filter: drop-shadow(4px 4px 0 var(--deep));
-  animation: float 5s ease-in-out infinite;
-}
-.chip-1 { left: -4%; top: 6%; animation-delay: -1s; }
-.chip-2 { right: -6%; top: 22%; animation-delay: -2.6s; }
-.chip-3 { left: -2%; bottom: 20%; animation-delay: -4s; }
-@keyframes float { 50% { transform: translateY(-10px) rotate(-3deg); } }
 
 /* ---------- Ticker ---------- */
 
@@ -478,34 +466,6 @@ a { color: var(--green-text); }
 }
 .principles p { margin-top: 12px; color: rgba(255, 255, 255, 0.76); font-size: 16px; }
 
-/* ---------- Platforms ---------- */
-
-.platforms {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  max-width: 880px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.platform {
-  padding: 32px 28px;
-  border: 2px solid var(--line);
-  background: var(--card);
-  box-shadow: 8px 8px 0 var(--deep);
-}
-.platform-icon { width: 40px; height: 40px; color: var(--green); }
-.platform h3 {
-  margin-top: 22px;
-  font-family: var(--display);
-  font-size: 26px;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--deep);
-}
-.platform p { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
-
 /* ---------- Footer ---------- */
 
 .footer {
@@ -570,7 +530,6 @@ a { color: var(--green-text); }
   .hero-art { max-width: 360px; }
   .section { padding: 88px 0; }
   .section-head { margin-bottom: 48px; }
-  .platforms { grid-template-columns: 1fr; max-width: 560px; }
 }
 
 @media (max-width: 560px) {
@@ -578,12 +537,9 @@ a { color: var(--green-text); }
   .hide-sm { display: none; }
   .nav-logo img { width: 132px; }
   .hero h1 { font-size: 40px; }
-  .belt { left: 0; right: 0; }
-  .chip-1, .chip-3 { left: 0; }
-  .chip-2 { right: 0; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { justify-content: center; }
-  .app, .platform { padding: 24px 22px; }
+  .app { padding: 24px 22px; }
   .ticker span { font-size: 15px; padding: 12px 20px; }
   .ticker span::after { margin-left: 40px; }
   .footer-cta { padding: 72px 0 56px; }
