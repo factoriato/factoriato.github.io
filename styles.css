@@ -8,6 +8,9 @@
 }
 
 :root {
+  /* Light only: stops browsers from applying their own forced dark mode. */
+  color-scheme: only light;
+
   --green: #12a06e;
   --green-text: #0a7650;
   --green-button: #0b7f57;
