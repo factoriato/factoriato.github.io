@@ -83,42 +83,59 @@
   // ---- Checkout page
   var buy = $("[data-buy]");
   if (buy) {
-    var product = buy.getAttribute("data-buy");
-    var info = products[product] || {};
+    // An app page names its product (data-buy="heft"); the generic /checkout/ page leaves it empty and
+    // learns it from the price that was paid. /checkout/ is also Paddle's default payment link: Paddle.js
+    // opens the checkout for a `?_ptxn=` link by itself.
+    var pageProduct = buy.getAttribute("data-buy") || "";
+    var info = products[pageProduct] || {};
     var button = $("[data-checkout]", buy);
     var offer = $('[data-step="offer"]', buy);
     var done = $('[data-step="done"]', buy);
 
-    function finish(txn) {
-      if (offer && offer.hasAttribute("data-hide-after-purchase")) offer.hidden = true;
+    function productForPrice(priceId) {
+      for (var key in products) if (products[key].priceId && products[key].priceId === priceId) return key;
+      return "";
+    }
+
+    function finish(txn, product) {
+      if (offer && (offer.hasAttribute("data-hide-after-purchase") || !pageProduct)) offer.hidden = true;
       done.hidden = false;
       done.scrollIntoView({ behavior: "smooth", block: "start" });
       $("[data-txn]", done).textContent = txn;
       var saved = localStorage.getItem(SAVED + txn);
       if (saved) {
         $("[data-done-text]", done).textContent = "Here is your license.";
-        showLicense(done, product, saved);
+        showLicense(done, localStorage.getItem(SAVED + txn + ".product") || product, saved);
+        return;
+      }
+      if (product === null) {
+        // Paid something that isn't a license (an invoice, a card update, a subscription).
+        $("[data-done-text]", done).textContent = "Your payment went through. Thank you! Paddle has emailed you a receipt.";
         return;
       }
       fetchLicense(txn).then(function (data) {
-        try { localStorage.setItem(SAVED + txn, data.license); } catch (e) { /* private mode */ }
+        try {
+          localStorage.setItem(SAVED + txn, data.license);
+          localStorage.setItem(SAVED + txn + ".product", data.product);
+        } catch (e) { /* private mode */ }
         $("[data-done-text]", done).textContent = "Your payment went through. Here is your license.";
-        showLicense(done, product, data.license);
+        showLicense(done, data.product || product, data.license);
       }).catch(function (err) {
         $("[data-done-text]", done).textContent =
           "Your payment went through, but the license isn't ready yet (" + err.message + ") Try again in a minute on Find my license with your email and order ID " + txn + ", or write to us.";
       });
     }
 
-    // Back on the page after a reload: show the last license bought here.
+    // Back on the page after a reload: show the license bought here.
     var last = new URLSearchParams(location.search).get("txn");
-    if (last && /^txn_[A-Za-z0-9]+$/.test(last)) finish(last);
+    if (last && /^txn_[A-Za-z0-9]+$/.test(last)) finish(last, pageProduct);
 
-    if (!cfg.paddleToken || !info.priceId) {
-      button.disabled = true;
+    var canSell = !!cfg.paddleToken && (!pageProduct || !!info.priceId);
+    if (!canSell) {
+      if (button) button.disabled = true;
       setStatus(buy, "Checkout opens soon.");
     } else {
-      setStatus(buy, "Loading checkout…");
+      if (button) setStatus(buy, "Loading checkout…");
       var s = document.createElement("script");
       s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
       s.onload = function () {
@@ -128,18 +145,25 @@
           eventCallback: function (ev) {
             if (ev && ev.name === "checkout.completed" && ev.data && ev.data.transaction_id) {
               var txn = ev.data.transaction_id;
+              var items = ev.data.items || [];
+              var product = pageProduct;
+              if (!product) {
+                for (var i = 0; i < items.length && !product; i++) product = productForPrice(items[i].price_id);
+                if (!product) product = null;
+              }
               var q = new URLSearchParams(location.search);
+              q.delete("_ptxn");
               q.set("txn", txn);
               history.replaceState(null, "", "?" + q.toString());
               window.Paddle.Checkout.close();
-              finish(txn);
+              finish(txn, product);
             }
           },
         });
-        button.disabled = false;
+        if (button) button.disabled = false;
         setStatus(buy, "");
         // Opened from the app's Buy button: go straight to the checkout, unless a license is already shown.
-        if (new URLSearchParams(location.search).get("buy") === "1" && done.hidden) {
+        if (button && new URLSearchParams(location.search).get("buy") === "1" && done.hidden) {
           buy.scrollIntoView({ block: "start" });
           openCheckout();
         }
@@ -149,11 +173,11 @@
       function openCheckout() {
         window.Paddle.Checkout.open({
           items: [{ priceId: info.priceId, quantity: 1 }],
-          customData: { app: product, entitlement: "pro" },
+          customData: { app: pageProduct, entitlement: "pro" },
           settings: { displayMode: "overlay", theme: "light", allowLogout: true },
         });
       }
-      button.addEventListener("click", openCheckout);
+      if (button) button.addEventListener("click", openCheckout);
     }
   }
 

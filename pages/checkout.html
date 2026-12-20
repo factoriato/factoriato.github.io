@@ -1,0 +1,34 @@
+<!--
+path: checkout/
+title: Checkout
+description: Factoriato checkout: complete a payment for any of our apps.
+scripts: /buy/config.js /buy/buy.js
+-->
+<div class="buy" data-buy="" data-checkout-page>
+  <p class="label">Checkout</p>
+  <h1>Complete your purchase</h1>
+
+  <section data-step="offer">
+    <p>This page opens Paddle's secure checkout for payment links from Factoriato, such as an invoice or a card update. If nothing opens, the link may have expired: buy again from the app's page, or write to us.</p>
+    <ul>
+      <li><a href="/heft/">Heft</a>: disk usage analyzer</li>
+    </ul>
+    <p class="buy-status" data-status role="status"></p>
+  </section>
+
+  <section class="buy-done" data-step="done" hidden>
+    <h2>Thank you!</h2>
+    <p data-done-text>Your payment is being confirmed…</p>
+    <div class="license-box" data-license-box hidden>
+      <label for="license-text">Your license (<span data-product></span>)</label>
+      <textarea id="license-text" readonly rows="5" data-license></textarea>
+      <p class="license-actions">
+        <button class="button button-solid" type="button" data-copy>Copy license</button>
+        <button class="button button-line" type="button" data-download>Download as a file</button>
+      </p>
+      <p class="buy-small">In the app, choose <strong>Enter license…</strong> and paste it or open the file. Keep it: it's yours for good. Order ID: <code data-txn></code></p>
+    </div>
+  </section>
+
+  <p class="buy-legal">Sold by Factoriato through Paddle, our reseller and Merchant of Record. See the <a href="/terms/">Terms</a>, <a href="/privacy/">Privacy Policy</a> and <a href="/refunds/">Refund Policy</a>.</p>
+</div>
