@@ -1,0 +1,22 @@
+{
+  "name": "factoriato-license",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns a paid Paddle transaction into a signed offline license for Factoriato's desktop apps.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "dev:sandbox": "wrangler dev --env sandbox --port 8787",
+    "deploy:sandbox": "wrangler deploy --env sandbox"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}

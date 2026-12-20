@@ -1,0 +1,173 @@
+// Checkout (/buy/<product>/) and license lookup (/license/).
+// Paddle.js opens the overlay checkout; on `checkout.completed` the page asks the license service
+// (services/license) for the signed license of that transaction and shows it. Settings: ./config.js.
+(function () {
+  "use strict";
+
+  var cfg = window.FACTORIATO_COMMERCE || {};
+  var products = cfg.products || {};
+  var SAVED = "factoriato.license.";
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function setStatus(root, text, isError) {
+    var el = $("[data-status]", root);
+    if (!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("is-error", !!isError);
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function api(path, body) {
+    if (!cfg.licenseApi) return Promise.reject(new Error("The license service isn't connected yet. Please write to us and we'll send your license."));
+    return fetch(cfg.licenseApi + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        data.status = res.status;
+        return data;
+      });
+    });
+  }
+
+  // Shows a license with copy and download buttons.
+  function showLicense(root, product, license) {
+    var box = $("[data-license-box]", root);
+    var area = $("[data-license]", box);
+    area.value = license;
+    var name = $("[data-product]", box);
+    if (name) name.textContent = (products[product] && products[product].name) || product;
+    box.hidden = false;
+    $("[data-copy]", box).onclick = function () {
+      area.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(license) : Promise.reject()).catch(function () {
+        document.execCommand("copy");
+      });
+      this.textContent = "Copied";
+    };
+    $("[data-download]", box).onclick = function () {
+      var blob = new Blob([license + "\n"], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (products[product] && products[product].file) || "Factoriato.license";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+  }
+
+  // Asks for the license of a fresh transaction, waiting while Paddle finishes processing it.
+  function fetchLicense(txn) {
+    var attempt = 0;
+    function next() {
+      attempt++;
+      return api("/v1/license", { transaction_id: txn }).then(function (data) {
+        if (data.status === 200 && data.license) return data;
+        if (data.status === 409 && attempt < 12) return wait(Math.min(10, data.retry_after || 3) * 1000).then(next);
+        throw new Error(data.message || "We couldn't prepare your license.");
+      });
+    }
+    return next();
+  }
+
+  if (cfg.sandbox) {
+    var banner = document.createElement("p");
+    banner.className = "sandbox-banner";
+    banner.textContent = "Sandbox: test checkout. Use Paddle's test cards; no real money is charged.";
+    var main = document.querySelector("main");
+    if (main) main.insertBefore(banner, main.firstChild);
+  }
+
+  // ---- Checkout page
+  var buy = $("[data-buy]");
+  if (buy) {
+    var product = buy.getAttribute("data-buy");
+    var info = products[product] || {};
+    var button = $("[data-checkout]", buy);
+    var offer = $('[data-step="offer"]', buy);
+    var done = $('[data-step="done"]', buy);
+
+    function finish(txn) {
+      offer.hidden = true;
+      done.hidden = false;
+      $("[data-txn]", done).textContent = txn;
+      var saved = localStorage.getItem(SAVED + txn);
+      if (saved) {
+        $("[data-done-text]", done).textContent = "Here is your license.";
+        showLicense(done, product, saved);
+        return;
+      }
+      fetchLicense(txn).then(function (data) {
+        try { localStorage.setItem(SAVED + txn, data.license); } catch (e) { /* private mode */ }
+        $("[data-done-text]", done).textContent = "Your payment went through. Here is your license.";
+        showLicense(done, product, data.license);
+      }).catch(function (err) {
+        $("[data-done-text]", done).textContent =
+          "Your payment went through, but the license isn't ready yet (" + err.message + ") Try again in a minute on Find my license with your email and order ID " + txn + ", or write to us.";
+      });
+    }
+
+    // Back on the page after a reload: show the last license bought here.
+    var last = new URLSearchParams(location.search).get("txn");
+    if (last && /^txn_[A-Za-z0-9]+$/.test(last)) finish(last);
+
+    if (!cfg.paddleToken || !info.priceId) {
+      button.disabled = true;
+      setStatus(buy, "Checkout opens soon.");
+    } else {
+      setStatus(buy, "Loading checkout…");
+      var s = document.createElement("script");
+      s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+      s.onload = function () {
+        if (cfg.paddleEnv === "sandbox") window.Paddle.Environment.set("sandbox");
+        window.Paddle.Initialize({
+          token: cfg.paddleToken,
+          eventCallback: function (ev) {
+            if (ev && ev.name === "checkout.completed" && ev.data && ev.data.transaction_id) {
+              var txn = ev.data.transaction_id;
+              var q = new URLSearchParams(location.search);
+              q.set("txn", txn);
+              history.replaceState(null, "", "?" + q.toString());
+              window.Paddle.Checkout.close();
+              finish(txn);
+            }
+          },
+        });
+        button.disabled = false;
+        setStatus(buy, "");
+      };
+      s.onerror = function () { setStatus(buy, "The checkout couldn't load. Check your connection or ad blocker, then reload.", true); };
+      document.head.appendChild(s);
+      button.addEventListener("click", function () {
+        window.Paddle.Checkout.open({
+          items: [{ priceId: info.priceId, quantity: 1 }],
+          customData: { app: product, entitlement: "pro" },
+          settings: { displayMode: "overlay", theme: "light", allowLogout: true },
+        });
+      });
+    }
+  }
+
+  // ---- Find my license
+  var form = $("[data-lookup-form]");
+  if (form) {
+    var root = $("[data-lookup]");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim();
+      var txn = form.txn.value.trim();
+      setStatus(form, "Looking…");
+      api("/v1/license/lookup", { email: email, transaction_id: txn }).then(function (data) {
+        if (data.status === 200 && data.license) {
+          setStatus(form, "");
+          showLicense(root, data.product, data.license);
+        } else if (data.status === 409) {
+          setStatus(form, "Your order is still being processed. Try again in a minute.", true);
+        } else {
+          setStatus(form, data.message || "We couldn't find a license for that email and order ID.", true);
+        }
+      }).catch(function (err) { setStatus(form, err.message, true); });
+    });
+  }
+})();

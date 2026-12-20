@@ -1,0 +1,52 @@
+<!--
+path: buy/heft/
+title: Buy Heft Pro
+description: Heft Pro: Cleanup Plan, Changes, Duplicates and Monitor alerts. One-time purchase, no subscription.
+scripts: /buy/config.js /buy/buy.js
+-->
+<div class="buy" data-buy="heft">
+  <div class="buy-head">
+    <img src="/assets/apps/heft/icon.webp" alt="" width="72" height="72">
+    <div>
+      <p class="label">Heft · Disk usage analyzer</p>
+      <h1>Heft Pro</h1>
+    </div>
+  </div>
+
+  <section class="buy-offer" data-step="offer">
+    <p class="buy-price"><span class="amount">$4.99</span> <span class="per">once, no subscription</span></p>
+    <ul class="buy-list">
+      <li><strong>Cleanup Plan:</strong> collect items, review them, and move them all to the Trash in one step.</li>
+      <li><strong>Changes:</strong> what grew, shrank, appeared or disappeared since a previous scan, and growth history per folder.</li>
+      <li><strong>Duplicates:</strong> found by content; you choose which copy to keep.</li>
+      <li><strong>One-click cleanup</strong> of safe insights, and export to CSV or JSON.</li>
+      <li><strong>Monitor alerts</strong> in the menu bar when a folder suddenly grows or space runs low.</li>
+    </ul>
+    <p class="buy-note">A lifetime license for the direct-download version of Heft, with future updates included. Price in US dollars; Paddle shows it in your currency and adds tax where it applies. 14-day refund, no questions asked.</p>
+    <p><button class="button button-solid" type="button" data-checkout disabled>Buy Heft Pro</button></p>
+    <p class="buy-status" data-status role="status"></p>
+    <p class="buy-small">Bought Heft in the Mac App Store? Buy Pro inside the app instead: App Store purchases work in the App Store version.</p>
+  </section>
+
+  <section class="buy-done" data-step="done" hidden>
+    <h2>Thank you!</h2>
+    <p data-done-text>Your license is being prepared…</p>
+    <div class="license-box" data-license-box hidden>
+      <label for="license-text">Your Heft Pro license</label>
+      <textarea id="license-text" readonly rows="5" data-license></textarea>
+      <p class="license-actions">
+        <button class="button button-solid" type="button" data-copy>Copy license</button>
+        <button class="button button-line" type="button" data-download>Download as a file</button>
+      </p>
+      <ol class="buy-steps">
+        <li>Open Heft and choose <strong>Enter license…</strong> (in Settings › Heft Pro).</li>
+        <li>Paste the license, or open the downloaded file.</li>
+        <li>Pro unlocks at once and works offline from then on.</li>
+      </ol>
+      <p class="buy-small">Keep this license: it's yours for good. If you lose it, find it again on <a href="/license/">Find my license</a> with your email and order ID (starts with <code>txn_</code>, shown below and in your account at <a href="https://paddle.net">paddle.net</a>).</p>
+      <p class="buy-small">Order ID: <code data-txn></code></p>
+    </div>
+  </section>
+
+  <p class="buy-legal">Sold by Factoriato through Paddle, our reseller and Merchant of Record. By buying you agree to the <a href="/terms/">Terms</a>; see also the <a href="/privacy/">Privacy Policy</a> and <a href="/refunds/">Refund Policy</a>.</p>
+</div>

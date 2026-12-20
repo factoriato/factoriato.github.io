@@ -1,0 +1,37 @@
+name = "factoriato-license"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Secrets (set by the owner, never stored here):
+#   npx wrangler secret put LICENSE_SIGNING_KEY   # the "d" value of the private JWK
+#   npx wrangler secret put PADDLE_API_KEY        # Paddle API key, read access to transactions and customers
+# For `npm run dev`, put test values in .dev.vars (gitignored) instead.
+
+[vars]
+PADDLE_ENV = "production" # "sandbox" or "production"
+# Paddle price id -> product. Add Blipwave's price here when it exists, e.g. "pri_…": "blipwave".
+PRICES = '{"pri_01ma9z71yfsspxz6mcw4ag51me":"heft"}'
+LICENSE_KID = "2026-1"
+LICENSE_PUBLIC_X = "fDmLPvfy6XCB-aD1D8aRzaffUT-biHd7ADv0t5QVhJM"
+
+[observability]
+enabled = true
+
+# Sandbox copy for test purchases: `npm run dev:sandbox` (local, secrets in .dev.vars.sandbox) or
+# `npx wrangler deploy --env sandbox` (secrets via `npx wrangler secret put … --env sandbox`).
+[env.sandbox]
+name = "factoriato-license-sandbox"
+
+[env.sandbox.vars]
+PADDLE_ENV = "sandbox"
+PRICES = '{"pri_01maa31nb01rmagfhr7xt5ebzc":"heft","pri_01maa31nmcffem8mztfwzmetm0":"blipwave"}'
+LICENSE_KID = "2026-1"
+LICENSE_PUBLIC_X = "fDmLPvfy6XCB-aD1D8aRzaffUT-biHd7ADv0t5QVhJM"
+
+# Optional rate limiting (the code works without it). Uncomment to allow 10 license requests per minute per IP.
+# [[ratelimits]]
+# name = "RATE_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 10
+#   period = 60

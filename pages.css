@@ -1,0 +1,68 @@
+/* Inner pages (terms, privacy, refunds, buy, license), built by tools/pages.py. Uses styles.css tokens. */
+
+.page { padding: calc(var(--nav-h) + 56px) 0 96px; background: var(--paper); }
+.doc { max-width: 820px; }
+.doc h1 {
+  margin: 12px 0 8px;
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.1;
+  color: var(--deep);
+}
+.doc h2 {
+  margin: 40px 0 12px;
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--deep);
+}
+.doc p, .doc li { color: var(--ink-2); font-size: 17px; line-height: 1.65; }
+.doc p + p { margin-top: 12px; }
+.doc ul, .doc ol { margin: 12px 0 0; padding-left: 22px; }
+.doc li + li { margin-top: 8px; }
+.doc strong { color: var(--ink); }
+.doc code { font-family: var(--mono); font-size: 0.92em; background: var(--green-pale); padding: 1px 5px; }
+.updated { margin-bottom: 24px; font-family: var(--mono); font-size: 13px; }
+
+.footer-bottom { padding: 32px 0; }
+
+/* Buy and license pages */
+.buy-head { display: flex; align-items: center; gap: 20px; }
+.buy-head img { flex: none; border-radius: 16px; }
+.buy-head h1 { margin: 4px 0 0; }
+.buy-offer, .buy-done, .lookup, .license-box {
+  margin-top: 32px;
+  padding: 32px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: 6px 6px 0 var(--deep);
+}
+.buy-price { margin-bottom: 20px; }
+.buy-note { margin-top: 20px !important; }
+.buy-price .amount { font-family: var(--display); font-size: 44px; font-weight: 800; color: var(--deep); }
+.buy-price .per { font-size: 17px; }
+.buy-note, .buy-small, .buy-legal { font-size: 15px !important; }
+.buy-offer .button { margin-top: 20px; }
+.button[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.buy-status { min-height: 1.5em; margin-top: 12px; font-size: 15px !important; }
+.buy-status.is-error { color: #b3261e; }
+.buy-legal { margin-top: 32px; }
+.buy-done h2 { margin-top: 0; }
+.license-box { margin-top: 20px; box-shadow: none; }
+.license-box label, .lookup label { display: block; margin: 12px 0 6px; font-weight: 700; color: var(--ink); }
+.license-box textarea, .lookup input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--line);
+  font-family: var(--mono);
+  font-size: 14px;
+  background: var(--paper);
+}
+.license-box textarea { resize: vertical; word-break: break-all; }
+.license-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px !important; }
+.buy-steps { margin-top: 20px !important; }
+
+@media (max-width: 640px) {
+  .buy-offer, .buy-done, .lookup, .license-box { padding: 20px; }
+}
+
+.sandbox-banner { max-width: 820px; margin: 0 auto 24px; padding: 10px 16px; background: #fff4ce; border: 2px solid #8a6d00; font-family: var(--mono); font-size: 14px; color: #5c4900; }

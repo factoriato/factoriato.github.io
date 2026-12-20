@@ -1,0 +1,32 @@
+<!--
+path: license/
+title: Find my license
+description: Get your Heft or Blipwave license again with your email and order ID.
+scripts: /buy/config.js /buy/buy.js
+-->
+<div class="buy" data-lookup>
+  <p class="label">Licenses</p>
+  <h1>Find my license</h1>
+  <p>Enter the email you used at checkout and your order ID. The order ID starts with <code>txn_</code>; it was shown after your purchase, and you can find it in your orders at <a href="https://paddle.net">paddle.net</a>.</p>
+
+  <form class="lookup" data-lookup-form>
+    <label for="lookup-email">Email</label>
+    <input id="lookup-email" name="email" type="email" autocomplete="email" required maxlength="254">
+    <label for="lookup-txn">Order ID</label>
+    <input id="lookup-txn" name="txn" type="text" placeholder="txn_…" required maxlength="64" pattern="txn_[A-Za-z0-9]+" spellcheck="false" autocapitalize="off">
+    <p><button class="button button-solid" type="submit">Find my license</button></p>
+    <p class="buy-status" data-status role="status"></p>
+  </form>
+
+  <div class="license-box" data-license-box hidden>
+    <label for="license-text">Your license (<span data-product></span>)</label>
+    <textarea id="license-text" readonly rows="5" data-license></textarea>
+    <p class="license-actions">
+      <button class="button button-solid" type="button" data-copy>Copy license</button>
+      <button class="button button-line" type="button" data-download>Download as a file</button>
+    </p>
+    <p class="buy-small">In the app, choose <strong>Enter license…</strong> and paste it or open the file.</p>
+  </div>
+
+  <p class="buy-small">Still stuck? Write to <a href="mailto:rjcollavo@gmail.com">rjcollavo@gmail.com</a> with your order email.</p>
+</div>

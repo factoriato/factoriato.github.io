@@ -19,4 +19,6 @@ Factoriato is a small, independent studio.</p>
 | <img src="assets/apps/landfall/icon.webp" width="40" alt=""> | [**Landfall**](https://factoriato.github.io/landfall-page/) | Task management for teams that plan in milestones | 
 | <img src="assets/apps/blipwave/icon.webp" width="40" alt=""> | [**Blipwave**](https://factoriato.github.io/blipwave-page/) | A chiptune-style music maker with Smart Transitions between song sections | 
 
+The license service (a Cloudflare Worker, not published by Pages) lives in [services/license](services/license/README.md).
+
 © 2026 Factoriato. All rights reserved.
