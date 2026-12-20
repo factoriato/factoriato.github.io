@@ -1,4 +1,4 @@
-// Factoriato website: nav border on scroll and scroll reveal.
+// Factoriato website: nav border on scroll, scroll reveal and app screenshot galleries.
 (function () {
   "use strict";
 
@@ -26,4 +26,22 @@
   } else {
     items.forEach(function (el) { el.classList.add("is-in"); });
   }
+
+  // App cards: a thumbnail replaces the main screenshot.
+  document.querySelectorAll("[data-gallery]").forEach(function (card) {
+    var main = card.querySelector(".shot img");
+    var buttons = card.querySelectorAll(".thumbs button");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+        main.classList.add("is-swapping");
+        window.setTimeout(function () {
+          main.src = button.dataset.src;
+          main.alt = button.dataset.alt;
+          main.classList.remove("is-swapping");
+        }, 150);
+      });
+    });
+  });
 })();

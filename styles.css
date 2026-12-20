@@ -356,64 +356,87 @@ a { color: var(--green-text); }
 .app {
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  padding: 20px;
   border: 2px solid var(--line);
   background: var(--card);
   box-shadow: 8px 8px 0 var(--deep);
-  transition: transform 0.2s, box-shadow 0.2s;
 }
-.app:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--green); }
-.app-top {
+
+/* Main screenshot in a small window frame. */
+.shot {
+  margin: 0;
+  border: 2px solid var(--deep);
+  background: var(--card);
+  overflow: hidden;
+}
+.shot-bar {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding-bottom: 24px;
-  margin-bottom: 24px;
-  border-bottom: 2px dashed color-mix(in srgb, var(--deep) 30%, transparent);
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  border-bottom: 2px solid var(--deep);
+  background: var(--paper);
 }
-.app-top img { width: 88px; height: 88px; }
-.app-no {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--green-text);
+.shot-bar i { width: 8px; height: 8px; border: 1.5px solid var(--deep); border-radius: 50%; }
+.shot img,
+.thumbs img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
 }
+.shot img { transition: opacity 0.2s; }
+.shot img.is-swapping { opacity: 0; }
+
+/* Thumbnails switch the main screenshot. */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.thumbs button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--deep) 25%, transparent);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.thumbs button:hover { border-color: var(--deep); }
+.thumbs button[aria-pressed="true"] { border-color: var(--green); box-shadow: 3px 3px 0 var(--green); }
+
+.app-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.app-head img { width: 48px; height: 48px; flex: none; }
 .app h3 {
   font-family: var(--display);
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 900;
   text-transform: uppercase;
   color: var(--deep);
 }
 .app-kind {
-  margin-top: 4px;
+  margin-top: 2px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.app-line { margin-top: 18px; color: var(--ink-2); font-size: 16px; flex: 1; }
-.app-status {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-.app-status span {
-  padding: 4px 9px;
-  border: 1.5px solid var(--deep);
-  color: var(--deep);
-}
-.app-status span:first-child { background: var(--green-pale); border-color: var(--green-text); color: var(--green-text); }
+.app-line { margin-top: 16px; color: var(--ink-2); font-size: 16px; flex: 1; }
 .app-link {
-  margin-top: 22px;
+  margin-top: 20px;
   font-family: var(--display);
   font-size: 14px;
   font-weight: 700;
@@ -539,7 +562,7 @@ a { color: var(--green-text); }
   .hero h1 { font-size: 40px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { justify-content: center; }
-  .app { padding: 24px 22px; }
+  .app { padding: 16px; }
   .ticker span { font-size: 15px; padding: 12px 20px; }
   .ticker span::after { margin-left: 40px; }
   .footer-cta { padding: 72px 0 56px; }
