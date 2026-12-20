@@ -1,4 +1,5 @@
-// Checkout (/buy/<product>/) and license lookup (/license/).
+// Checkout on an app's page (factoriato.com/<app>/, container [data-buy="<product>"]) and license lookup
+// (/license/). `?buy=1` opens the checkout as soon as it is ready (the apps' Buy buttons link there).
 // Paddle.js opens the overlay checkout; on `checkout.completed` the page asks the license service
 // (services/license) for the signed license of that transaction and shows it. Settings: ./config.js.
 (function () {
@@ -89,8 +90,9 @@
     var done = $('[data-step="done"]', buy);
 
     function finish(txn) {
-      offer.hidden = true;
+      if (offer && offer.hasAttribute("data-hide-after-purchase")) offer.hidden = true;
       done.hidden = false;
+      done.scrollIntoView({ behavior: "smooth", block: "start" });
       $("[data-txn]", done).textContent = txn;
       var saved = localStorage.getItem(SAVED + txn);
       if (saved) {
@@ -136,16 +138,22 @@
         });
         button.disabled = false;
         setStatus(buy, "");
+        // Opened from the app's Buy button: go straight to the checkout, unless a license is already shown.
+        if (new URLSearchParams(location.search).get("buy") === "1" && done.hidden) {
+          buy.scrollIntoView({ block: "start" });
+          openCheckout();
+        }
       };
       s.onerror = function () { setStatus(buy, "The checkout couldn't load. Check your connection or ad blocker, then reload.", true); };
       document.head.appendChild(s);
-      button.addEventListener("click", function () {
+      function openCheckout() {
         window.Paddle.Checkout.open({
           items: [{ priceId: info.priceId, quantity: 1 }],
           customData: { app: product, entitlement: "pro" },
           settings: { displayMode: "overlay", theme: "light", allowLogout: true },
         });
-      });
+      }
+      button.addEventListener("click", openCheckout);
     }
   }
 
