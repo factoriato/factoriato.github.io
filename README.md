@@ -16,7 +16,7 @@ Factoriato is a small, independent studio.</p>
 | | App | What it does |
 |---|---|---|
 | <img src="assets/apps/heft/icon.webp" width="40" alt=""> | [**Heft**](https://factoriato.github.io/heft-page/) | A disk usage analyzer: ranked bars and plain-language advice on what's safe to remove | 
-| <img src="assets/apps/landfall/icon.webp" width="40" alt=""> | [**Landfall**](https://factoriato.github.io/landfall-site/) | Task management for teams that plan in milestones | 
-| <img src="assets/apps/blipwave/icon.webp" width="40" alt=""> | [**Blipwave**](https://factoriato.github.io/blipwave-site/) | A chiptune-style music maker with Smart Transitions between song sections | 
+| <img src="assets/apps/landfall/icon.webp" width="40" alt=""> | [**Landfall**](https://factoriato.github.io/landfall-page/) | Task management for teams that plan in milestones | 
+| <img src="assets/apps/blipwave/icon.webp" width="40" alt=""> | [**Blipwave**](https://factoriato.github.io/blipwave-page/) | A chiptune-style music maker with Smart Transitions between song sections | 
 
 © 2026 Factoriato. All rights reserved.
