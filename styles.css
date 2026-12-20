@@ -350,16 +350,19 @@ a { color: var(--green-text); }
 
 .apps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: 1fr;
+  gap: 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* One app per row: the gallery beside the name and description, alternating sides. */
 .app {
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 48px;
+  padding: 24px;
   border: 2px solid var(--line);
   background: var(--card);
   box-shadow: 8px 8px 0 var(--deep);
@@ -414,16 +417,20 @@ a { color: var(--green-text); }
 .thumbs button:hover { border-color: var(--deep); }
 .thumbs button[aria-pressed="true"] { border-color: var(--green); box-shadow: 3px 3px 0 var(--green); }
 
+.app:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.app:nth-child(even) .gallery { order: 2; }
+.app-info { padding: 8px 16px 8px 0; }
+.app:nth-child(even) .app-info { padding: 8px 0 8px 16px; }
+
 .app-head {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 22px;
 }
-.app-head img { width: 48px; height: 48px; flex: none; }
+.app-head img { width: 64px; height: 64px; flex: none; }
 .app h3 {
   font-family: var(--display);
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 900;
   text-transform: uppercase;
   color: var(--deep);
@@ -437,9 +444,10 @@ a { color: var(--green-text); }
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.app-line { margin-top: 16px; color: var(--ink-2); font-size: 16px; flex: 1; }
+.app-line { margin-top: 20px; color: var(--ink-2); font-size: 18px; }
 .app-link {
-  margin-top: 20px;
+  display: inline-block;
+  margin-top: 24px;
   font-family: var(--display);
   font-size: 14px;
   font-weight: 700;
@@ -542,7 +550,13 @@ a { color: var(--green-text); }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
-  .apps { grid-template-columns: 1fr; max-width: 560px; }
+  .apps { max-width: 640px; }
+  .app, .app:nth-child(even) { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .app:nth-child(even) .gallery { order: 0; }
+  .app-info, .app:nth-child(even) .app-info { padding: 0; }
+  .app h3 { font-size: 26px; }
+  .app-head img { width: 52px; height: 52px; }
+  .app-line { font-size: 16px; }
   .principles { grid-template-columns: 1fr; max-width: 560px; }
   .principles li, .principles li + li { padding: 28px 0 8px; border-left: 0; }
   .principles li + li { border-top: 2px solid rgba(255, 255, 255, 0.18); }
