@@ -8,7 +8,8 @@
   var live = {
     paddleEnv: "production",
     paddleToken: "",
-    licenseApi: "",
+    // Served by factoriato.com's own server, which forwards to the Cloudflare Worker (see services/license/README.md).
+    licenseApi: "/api/license",
     products: {
       heft: { name: "Heft Pro", priceId: "pri_01ma9z71yfsspxz6mcw4ag51me", file: "Heft-Pro.license" },
       blipwave: { name: "Blipwave Pro", priceId: "", file: "Blipwave-Pro.license" },

@@ -111,3 +111,11 @@ catch typos). A new product name needs a code change in `src/index.ts` (`PRODUCT
 
 Change `PADDLE_ENV` to `"production"` and `PRICES` to the live price ids in `wrangler.toml`, run
 `npx wrangler secret put PADDLE_API_KEY` with the live key, and `npx wrangler deploy`.
+
+## How the website reaches it
+
+The live Worker runs at `https://factoriato-license.factoriato-license.workers.dev`, but the pages call
+`https://factoriato.com/api/license/…`: the nginx in the factoriato.com container (Vultr server,
+`/opt/projects/factoriato-website/default.conf`) forwards `/api/license/` to the Worker. Buyers then only connect
+to factoriato.com, which keeps the license step working when Spanish ISPs block Cloudflare IP ranges during
+LaLiga matches (seen on 2026-12-20: workers.dev unreachable from a Spanish home connection, fine from the server).
