@@ -11,8 +11,8 @@ compatibility_date = "2026-12-01"
 PADDLE_ENV = "production" # "sandbox" or "production"
 # Paddle price id -> product. Add Blipwave's price here when it exists, e.g. "pri_…": "blipwave".
 PRICES = '{"pri_01ma9z71yfsspxz6mcw4ag51me":"heft"}'
-LICENSE_KID = "2026-1"
-LICENSE_PUBLIC_X = "fDmLPvfy6XCB-aD1D8aRzaffUT-biHd7ADv0t5QVhJM"
+LICENSE_KID = "2026-2"
+LICENSE_PUBLIC_X = "Cni_j39WGt3nccrOuxLmKL6qgxvZ616CCmeJKXQg9ac"
 
 [observability]
 enabled = true
@@ -25,8 +25,10 @@ name = "factoriato-license-sandbox"
 [env.sandbox.vars]
 PADDLE_ENV = "sandbox"
 PRICES = '{"pri_01maa31nb01rmagfhr7xt5ebzc":"heft","pri_01maa31nmcffem8mztfwzmetm0":"blipwave"}'
-LICENSE_KID = "2026-1"
-LICENSE_PUBLIC_X = "fDmLPvfy6XCB-aD1D8aRzaffUT-biHd7ADv0t5QVhJM"
+# Sandbox licenses use their own key, trusted only by debug/dev-unlock builds of the apps, so a test-card
+# purchase can never unlock a release build.
+LICENSE_KID = "sandbox-1"
+LICENSE_PUBLIC_X = "5w1vpa7vF-8qyPTkUg54PMHpL_Q88i6oCOM8XxWZX2Q"
 
 # Optional rate limiting (the code works without it). Uncomment to allow 10 license requests per minute per IP.
 # [[ratelimits]]
