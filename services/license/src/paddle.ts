@@ -33,7 +33,8 @@ export async function fetchTransaction(baseUrl: string, apiKey: string, id: stri
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
   });
-  if (res.status === 404) return { kind: "not_found" };
+  // 400: Paddle rejects ids that are well-formed for us but not a valid Paddle id (e.g. a mistyped letter).
+  if (res.status === 404 || res.status === 400) return { kind: "not_found" };
   if (!res.ok) return { kind: "error", status: res.status };
   const body = (await res.json()) as { data?: PaddleTransaction };
   if (!body?.data?.id) return { kind: "error", status: 502 };

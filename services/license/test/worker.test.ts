@@ -199,6 +199,13 @@ describe("POST /v1/license", () => {
     expect(await res.json()).toMatchObject({ error: "not_found" });
   });
 
+  it("answers 404 when Paddle rejects the id as invalid (a mistyped order id)", async () => {
+    paddle(transaction(), 400);
+    const res = await post("/v1/license", { transaction_id: TXN });
+    expect(res.status).toBe(404);
+    expect(await res.json()).toMatchObject({ error: "not_found" });
+  });
+
   it("answers 502 when Paddle fails", async () => {
     paddle(transaction(), 500);
     expect((await post("/v1/license", { transaction_id: TXN })).status).toBe(502);
