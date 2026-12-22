@@ -7,7 +7,7 @@
 (function () {
   var live = {
     paddleEnv: "production",
-    paddleToken: "",
+    paddleToken: "live_cb99e768e1dfe8df96aed6c2afa",
     // Served by factoriato.com's own server, which forwards to the Cloudflare Worker (see services/license/README.md).
     licenseApi: "/api/license",
     products: {
