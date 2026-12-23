@@ -9,8 +9,8 @@ compatibility_date = "2026-12-01"
 
 [vars]
 PADDLE_ENV = "production" # "sandbox" or "production"
-# Paddle price id -> product. Add Blipwave's price here when it exists, e.g. "pri_…": "blipwave".
-PRICES = '{"pri_01ma9z71yfsspxz6mcw4ag51me":"heft"}'
+# Paddle price id -> product (a new price needs adding here, then `npx wrangler deploy`).
+PRICES = '{"pri_01ma9z71yfsspxz6mcw4ag51me":"heft","pri_01ma9z8879nkmysygvamhwkg6m":"blipwave"}'
 LICENSE_KID = "2026-2"
 LICENSE_PUBLIC_X = "Cni_j39WGt3nccrOuxLmKL6qgxvZ616CCmeJKXQg9ac"
 

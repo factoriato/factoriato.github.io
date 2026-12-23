@@ -12,7 +12,7 @@
     licenseApi: "/api/license",
     products: {
       heft: { name: "Heft Pro", priceId: "pri_01ma9z71yfsspxz6mcw4ag51me", file: "Heft-Pro.license" },
-      blipwave: { name: "Blipwave Pro", priceId: "", file: "Blipwave-Pro.license" },
+      blipwave: { name: "Blipwave Pro", priceId: "pri_01ma9z8879nkmysygvamhwkg6m", file: "Blipwave-Pro.license" },
     },
   };
   var sandbox = {
