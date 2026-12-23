@@ -97,6 +97,29 @@
       return "";
     }
 
+    function planForItems(items) {
+      var plans = cfg.plans || {};
+      for (var key in plans)
+        for (var i = 0; i < items.length; i++) if (plans[key].priceIds.indexOf(items[i].price_id) >= 0) return key;
+      return "";
+    }
+
+    // A plan tied to an account: no license, the app turns it on by itself (its server got Paddle's notification).
+    function showPlan(plan) {
+      var p = (cfg.plans || {})[plan];
+      if (!p) return false;
+      $("[data-done-text]", done).textContent =
+        "Your payment went through. Your " + p.name + " plan turns on in a few seconds, in the browser and in the desktop app. Paddle has emailed you a receipt.";
+      var back = $("[data-plan-return]", done);
+      if (back) {
+        var link = $("a", back);
+        link.href = p.url;
+        link.textContent = "Back to " + p.name.split(" ")[0];
+        back.hidden = false;
+      }
+      return true;
+    }
+
     function finish(txn, product) {
       if (offer && (offer.hasAttribute("data-hide-after-purchase") || !pageProduct)) offer.hidden = true;
       done.hidden = false;
@@ -108,6 +131,8 @@
         showLicense(done, localStorage.getItem(SAVED + txn + ".product") || product, saved);
         return;
       }
+      var plan = new URLSearchParams(location.search).get("plan");
+      if (plan && showPlan(plan)) return;
       if (product === null) {
         // Paid something that isn't a license (an invoice, a card update, a subscription).
         $("[data-done-text]", done).textContent = "Your payment went through. Thank you! Paddle has emailed you a receipt.";
@@ -154,6 +179,8 @@
               var q = new URLSearchParams(location.search);
               q.delete("_ptxn");
               q.set("txn", txn);
+              var plan = pageProduct ? "" : planForItems(items);
+              if (plan) q.set("plan", plan);
               history.replaceState(null, "", "?" + q.toString());
               window.Paddle.Checkout.close();
               finish(txn, product);

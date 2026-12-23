@@ -14,6 +14,10 @@
       heft: { name: "Heft Pro", priceId: "pri_01ma9z71yfsspxz6mcw4ag51me", file: "Heft-Pro.license" },
       blipwave: { name: "Blipwave Pro", priceId: "pri_01ma9z8879nkmysygvamhwkg6m", file: "Blipwave-Pro.license" },
     },
+    // Subscriptions tied to an account (no license): the checkout page links back to the app after paying.
+    plans: {
+      landfall: { name: "Landfall Team", priceIds: ["pri_01maj9b9vpvcd01t0vggkch1zn", "pri_01maj9b9zsv8xm720b8wsthgnn"], url: "https://landfall.factoriato.com/" },
+    },
   };
   var sandbox = {
     paddleEnv: "sandbox",
@@ -23,6 +27,9 @@
     products: {
       heft: { name: "Heft Pro", priceId: "pri_01maa31nb01rmagfhr7xt5ebzc", file: "Heft-Pro.license" },
       blipwave: { name: "Blipwave Pro", priceId: "pri_01maa31nmcffem8mztfwzmetm0", file: "Blipwave-Pro.license" },
+    },
+    plans: {
+      landfall: { name: "Landfall Team", priceIds: ["pri_01maa31nx8vw97qe38zfe4pw7q", "pri_01maa31p14kams9vwce9d7139d"], url: "https://landfall.factoriato.com/" },
     },
   };
   var useSandbox = new URLSearchParams(location.search).get("sandbox") === "1";
