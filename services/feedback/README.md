@@ -31,17 +31,17 @@ Logs carry the app, category and outcome only.
 
 ## Setup
 
-1. Create the private repository `factoriato/feedback` (issues on; labels are created by the first issues).
+1. The private repository `factoriato/feedback` exists (created 2026-12-24, labels for every app and category).
 2. Create a fine-grained GitHub token: resource owner `factoriato`, only that repository, permission
    Issues: read and write. Then `npx wrangler secret put GITHUB_TOKEN`.
 3. `npm install && npm test && npx wrangler deploy`.
-4. On the server, add to `/opt/projects/factoriato-website/default.conf` next to `/api/license/` and run deploy.sh:
+4. On the server (done 2026-12-24), add to `/opt/projects/factoriato-website/default.conf` next to `/api/license/` and run deploy.sh:
 
 ```nginx
 location /api/feedback/ {
-    proxy_pass https://factoriato-feedback.<account>.workers.dev/;
+    proxy_pass https://factoriato-feedback.factoriato-license.workers.dev/;
     proxy_ssl_server_name on;
-    proxy_set_header Host factoriato-feedback.<account>.workers.dev;
+    proxy_set_header Host factoriato-feedback.factoriato-license.workers.dev;
     proxy_set_header X-Client-IP $http_x_forwarded_for;
     proxy_connect_timeout 10s;
     proxy_read_timeout 30s;
