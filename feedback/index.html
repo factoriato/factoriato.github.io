@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback and help · Factoriato</title>
+  <meta name="description" content="Send feedback, ask for a feature or get help with Heft, Blipwave or Landfall.">
+  <link rel="canonical" href="https://factoriato.com/feedback/">
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="/feedback/feedback.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav is-scrolled" id="top">
+    <div class="wrap nav-inner">
+      <a class="nav-logo" href="/" aria-label="Factoriato home">
+        <img src="/assets/brand/factoriato-logo.svg" alt="Factoriato" width="160" height="27">
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li class="hide-sm"><a href="/#apps">Apps</a></li>
+          <li><a class="nav-cta" href="/">Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap doc">
+      <div class="buy">
+        <p class="label">Contact</p>
+        <h1>Feedback and help</h1>
+        <p>Tell us what you think, ask for a feature or get help with one of our apps. Every message is read by the person who makes them.</p>
+
+        <form class="lookup feedback" data-feedback-form novalidate>
+          <fieldset>
+            <legend>App</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="app" value="heft" required><img src="/assets/apps/heft/icon.webp" alt="" width="28" height="28"> Heft</label>
+              <label class="choice"><input type="radio" name="app" value="blipwave"><img src="/assets/apps/blipwave/icon.webp" alt="" width="28" height="28"> Blipwave</label>
+              <label class="choice"><input type="radio" name="app" value="landfall"><img src="/assets/apps/landfall/icon.webp" alt="" width="28" height="28"> Landfall</label>
+              <label class="choice"><input type="radio" name="app" value="other"> Something else</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What is it about?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="category" value="feedback" required> Feedback</label>
+              <label class="choice"><input type="radio" name="category" value="feature"> Feature request</label>
+              <label class="choice"><input type="radio" name="category" value="help"> I need help</label>
+            </div>
+          </fieldset>
+
+          <label for="feedback-message">Message</label>
+          <textarea id="feedback-message" name="message" rows="8" required minlength="10" maxlength="5000" data-message></textarea>
+          <p class="buy-small feedback-count" data-count>0 / 5000</p>
+
+          <label for="feedback-email">Your email <span class="optional" data-email-optional>(optional, if you'd like an answer)</span></label>
+          <input id="feedback-email" name="email" type="email" autocomplete="email" maxlength="254">
+
+          <div class="feedback-trap" aria-hidden="true">
+            <label for="feedback-website">Leave this empty</label>
+            <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="buy-small" data-meta hidden></p>
+          <p><button class="button button-solid" type="submit">Send message</button></p>
+          <p class="buy-status" data-status role="status"></p>
+        </form>
+
+        <div class="lookup" data-feedback-done hidden>
+          <h2>Thanks, your message was sent.</h2>
+          <p data-done-reply>We'll write back to the email you left, usually within a few days.</p>
+          <p><button class="button button-line" type="button" data-again>Send another message</button></p>
+        </div>
+
+        <p class="buy-small">Your message and email are only used to read and answer it. See the <a href="/privacy/">privacy policy</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-bottom">
+        <p>© 2026 Factoriato</p>
+        <ul>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/refunds/">Refunds</a></li>
+          <li><a href="/license/">Find my license</a></li>
+          <li><a href="/feedback/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

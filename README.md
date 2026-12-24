@@ -20,5 +20,6 @@ Factoriato is a small, independent studio.</p>
 | <img src="assets/apps/blipwave/icon.webp" width="40" alt=""> | [**Blipwave**](https://factoriato.github.io/blipwave-page/) | A chiptune-style music maker with Smart Transitions between song sections | 
 
 The license service (a Cloudflare Worker, not published by Pages) lives in [services/license](services/license/README.md).
+The feedback form (factoriato.com/feedback/) sends messages through [services/feedback](services/feedback/README.md), which files them as issues in the private `factoriato/feedback` repository.
 
 © 2026 Factoriato. All rights reserved.

@@ -1,0 +1,21 @@
+name = "factoriato-feedback"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Secret (set by the owner, never stored here):
+#   npx wrangler secret put GITHUB_TOKEN   # fine-grained token: repository FEEDBACK_REPO only, Issues read and write
+# For `npm run dev`, put a test value in .dev.vars (gitignored) instead.
+
+[vars]
+FEEDBACK_REPO = "factoriato/feedback"
+
+[observability]
+enabled = true
+
+# 10 messages per minute per visitor (see clientIp in src/index.ts).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
