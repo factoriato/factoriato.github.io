@@ -46,14 +46,24 @@
     optional.textContent = help ? "(needed so we can answer you)" : "(optional, if you'd like an answer)";
   }
 
+  // A native select can't show images: the chosen app's icon sits next to it.
+  var icon = $("[data-app-icon]", form);
+  function updateIcon() {
+    var option = form.app.selectedOptions[0];
+    var src = option && option.getAttribute("data-icon");
+    if (src) icon.src = src;
+    icon.hidden = !src;
+  }
+
   message.addEventListener("input", updateCount);
-  form.addEventListener("change", updateEmail);
+  form.addEventListener("change", function () { updateEmail(); updateIcon(); });
   updateCount();
   updateEmail();
+  updateIcon();
 
   function check() {
     if (!form.app.value) return "Choose the app your message is about.";
-    if (!form.category.value) return "Choose what kind of message this is.";
+    if (!form.category.value) return "Choose a topic.";
     if (message.value.trim().length < 10) return "Please write a little more.";
     var email = form.email.value.trim();
     if (form.category.value === "help" && !email) return "Leave your email so we can answer you.";

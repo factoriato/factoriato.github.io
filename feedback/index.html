@@ -41,24 +41,25 @@
         <p>Tell us what you think, ask for a feature or get help with one of our apps. Every message is read by the person who makes them.</p>
 
         <form class="lookup feedback" data-feedback-form novalidate>
-          <fieldset>
-            <legend>App</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="app" value="heft" required><img src="/assets/apps/heft/icon.webp" alt="" width="28" height="28"> Heft</label>
-              <label class="choice"><input type="radio" name="app" value="blipwave"><img src="/assets/apps/blipwave/icon.webp" alt="" width="28" height="28"> Blipwave</label>
-              <label class="choice"><input type="radio" name="app" value="landfall"><img src="/assets/apps/landfall/icon.webp" alt="" width="28" height="28"> Landfall</label>
-              <label class="choice"><input type="radio" name="app" value="other"> Something else</label>
-            </div>
-          </fieldset>
+          <label for="feedback-app">App</label>
+          <div class="select-with-icon">
+            <img src="/assets/apps/heft/icon.webp" alt="" width="32" height="32" data-app-icon hidden>
+            <select id="feedback-app" name="app" required>
+              <option value="" selected disabled>Choose an app</option>
+              <option value="heft" data-icon="/assets/apps/heft/icon.webp">Heft</option>
+              <option value="blipwave" data-icon="/assets/apps/blipwave/icon.webp">Blipwave</option>
+              <option value="landfall" data-icon="/assets/apps/landfall/icon.webp">Landfall</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
 
-          <fieldset>
-            <legend>What is it about?</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="category" value="feedback" required> Feedback</label>
-              <label class="choice"><input type="radio" name="category" value="feature"> Feature request</label>
-              <label class="choice"><input type="radio" name="category" value="help"> I need help</label>
-            </div>
-          </fieldset>
+          <label for="feedback-category">Topic</label>
+          <select id="feedback-category" name="category" required>
+            <option value="" selected disabled>Choose a topic</option>
+            <option value="feedback">Feedback</option>
+            <option value="feature">Feature request</option>
+            <option value="help">I need help</option>
+          </select>
 
           <label for="feedback-message">Message</label>
           <textarea id="feedback-message" name="message" rows="8" required minlength="10" maxlength="5000" data-message></textarea>
